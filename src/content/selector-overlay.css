@@ -1,0 +1,33 @@
+/* Overlay for hover highlighting */
+.vdg-hover-highlight {
+    outline: 2px solid #22c55e !important;
+    /* Tailwind green-500 */
+    outline-offset: -2px !important;
+    cursor: crosshair !important;
+    transition: outline 0.1s ease-in-out;
+}
+
+/* Tooltip for element preview */
+#vdg-selector-tooltip {
+    position: fixed;
+    z-index: 2147483647;
+    /* Max z-index */
+    background: #1f2937;
+    /* Tailwind gray-800 */
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: sans-serif;
+    pointer-events: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+/* Selected elements */
+.vdg-selected {
+    outline: 3px solid #3b82f6 !important;
+    /* Tailwind blue-500 */
+    outline-offset: -3px !important;
+    background-color: rgba(59, 130, 246, 0.1) !important;
+}
