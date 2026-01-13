@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# Visual Data Grabber
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+No-code visual web scraper Chrome extension with point-and-click selection, auto heuristics, presets, and CSV export.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Visual Point-and-Click Selector**: Hover highlighting and robust CSS selector generation for precise element picking.
+- **Automatic Pattern Detection**: Intelligently identifies repeating structures (lists, grids, tables) based on your selections.
+- **Heuristic Auto-Detection**: Automatically suggests column names (Price, Rating, Image, etc.) based on content analysis.
+- **Template & Preset System**: Built-in presets for popular sites like Amazon, Google Maps, and LinkedIn to get you started instantly.
+- **Instant Data Preview**: Live table view of extracted data within the extension popup.
+- **CSV Export**: Clean and download your scraped data formatted for Excel or Google Sheets.
+- **Production-Ready UI**: A modern, responsive interface built with React and Tailwind CSS.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: React 18
+- **Styling**: Tailwind CSS v4 + Lucide Icons
+- **Build Tools**: Vite + CRXJS (Manifest V3)
+- **Language**: TypeScript
+- **Utilities**: PapaParse (CSV Logic)
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1.  Clone the repository.
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+3.  Build the extension:
+    ```bash
+    npm run build
+    ```
+4.  Load into Chrome:
+    - Open Chrome and navigate to `chrome://extensions/`.
+    - Enable **Developer mode** (top right toggle).
+    - Click **Load unpacked** and select the `dist` folder in the project directory.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Usage Guide
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1.  **Open a Website**: Navigate to any page you want to scrape data from.
+2.  **Activate Selector**: Open the extension popup and click the **"Start Selecting"** button.
+3.  **Pick Elements**: Click on elements you want to capture. The extension will highlight similar elements automatically.
+4.  **Edit Columns**: Rename suggested column names directly in the popup for better organization.
+5.  **Use Presets**: If you are on a supported site (like Amazon), go to the **Presets** tab and apply a template to auto-apply selectors.
+6.  **Preview Data**: Switch to the **Data Preview** tab to verify the extracted rows.
+7.  **Download**: Click **"Extract & Download CSV"** to save your structured data.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Legal Note
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Users must respect the Terms of Service (ToS) of any website they scrape. Ensure you check `robots.txt` and comply with local data privacy laws (like GDPR or CCPA). Visual Data Grabber is designed for ethical data collection; avoid scraping sensitive personal information.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+*Ready for submission to the Chrome Web Store.*
